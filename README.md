@@ -177,7 +177,7 @@ actuales están protegidos contra copia, impresión y edición.
 - **Retrato del director** (`assets/img/founder.jpg`): igual que en el dossier,
   mejorar la resolución si hay un archivo mejor.
 - **Cifras del director**: verificar «30+ proyectos entregados» y «50 M€ de
-  presupuesto gestionado» antes de publicar, como ya se apuntó en las notas del
+  valor del proyecto mayor» antes de publicar, como ya se apuntó en las notas del
   dossier.
 - **Aviso legal y política de privacidad**: si el sitio va a recoger datos o
   instalar analítica, en España conviene añadir estas páginas (LSSI-CE / RGPD).
