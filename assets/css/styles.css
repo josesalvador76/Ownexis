@@ -434,7 +434,7 @@ p { margin: 0; }
   color: var(--ink);
 }
 .work .work__place { display: block; font-family: var(--sans); font-size: 0.8125rem; color: var(--muted); }
-.work-foot { margin: 3.5rem 0 0; text-align: right; font-size: 0.75rem; font-style: italic; color: var(--muted); opacity: 0.55; }
+.work-foot { flex-basis: 100%; margin: 0; text-align: right; font-size: 0.6875rem; font-style: italic; color: var(--muted); opacity: 0.55; }
 .work-note { margin-top: 2rem; font-size: 0.8125rem; color: var(--muted); max-width: var(--measure); }
 
 /* --------------------------------------------------------------- contact */
