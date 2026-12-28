@@ -22,6 +22,7 @@
 
   --measure: 66ch;
   --shell: 1600px;
+  --iso-w: clamp(13rem, 22vw, 20rem);
   --gutter: clamp(1.25rem, 5vw, 4rem);
   --section-y: clamp(4rem, 9vw, 7.5rem);
 
@@ -232,17 +233,19 @@ p { margin: 0; }
   padding-block: clamp(4.5rem, 11vw, 9rem);
 }
 
+.hero .shell { position: relative; }
+
 .hero__iso {
   position: absolute;
-  right: clamp(-4rem, -2vw, 0rem);
+  right: max(var(--gutter), calc(var(--gutter) + (100% - 2 * var(--gutter) - 48rem - var(--iso-w)) / 2));
   top: clamp(2rem, 8vw, 5rem);
-  width: clamp(13rem, 24vw, 22rem);
+  width: var(--iso-w);
   opacity: 0.12;
   pointer-events: none;
 }
 
 @media (max-width: 860px) {
-  .hero__iso { opacity: 0.08; width: 14rem; right: -3rem; }
+  .hero__iso { opacity: 0.08; width: 11rem; }
 }
 
 .hero__inner { position: relative; z-index: 1; max-width: 48rem; }
