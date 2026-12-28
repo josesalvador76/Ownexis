@@ -464,6 +464,7 @@ p { margin: 0; }
 .case__body { padding: clamp(1.5rem, 3vw, 2.5rem); }
 .case__name { font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.75rem); }
 .case__place { margin-top: 0.4rem; color: var(--muted); }
+.case__name sup { font-size: 0.5em; vertical-align: super; line-height: 0; color: var(--gold-deep); margin-left: 0.15em; }
 .case__facts { margin: 1.5rem 0 0; display: grid; gap: 1.1rem; }
 .case__facts dt, .case__label {
   font-size: 0.8125rem;
