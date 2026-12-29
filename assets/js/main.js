@@ -83,6 +83,15 @@
     link.addEventListener('click', function () { store.set('ownexis-lang', link.getAttribute('hreflang')); });
   });
 
+  /* On wide screens the cases sit side by side: open and close their details together. */
+  var caseDetails = document.querySelectorAll('.cases .case__more');
+  caseDetails.forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (window.innerWidth < 1240) { return; }
+      caseDetails.forEach(function (o) { o.open = d.open; });
+    });
+  });
+
   var year = document.querySelector('[data-year]');
   if (year) { year.textContent = String(new Date().getFullYear()); }
 })();
