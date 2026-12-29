@@ -19,4 +19,22 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
+  <url>
+    <loc>https://www.ownexis.com/second-opinion/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ownexis.com/second-opinion/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ownexis.com/es/segunda-opinion/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ownexis.com/second-opinion/"/>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.ownexis.com/es/segunda-opinion/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ownexis.com/second-opinion/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ownexis.com/es/segunda-opinion/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ownexis.com/second-opinion/"/>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
