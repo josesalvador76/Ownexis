@@ -530,6 +530,42 @@ main.page { display: block; }
 .cases__more { margin-top: 1.5rem; }
 .cases__more a { display: inline-block; padding-block: 0.4rem; color: var(--accent); text-underline-offset: 0.25em; }
 
+/* ---------------------------------------------------------- sector pages */
+.btn--outline { background: transparent; border-color: var(--gold); color: var(--text); }
+.btn--outline:hover { background: var(--gold); color: var(--ink); }
+.card__more { margin-top: auto; padding-top: 1.5rem; }
+.card__more .btn { width: 100%; justify-content: center; text-align: center; padding-inline: 0.75rem; }
+.roles { width: 100%; border-collapse: collapse; text-align: left; }
+.roles th, .roles td { padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--text-soft); line-height: 1.5; }
+.roles thead th { font-size: 0.875rem; font-weight: 700; color: var(--accent); }
+.roles tbody th { font-family: var(--serif); font-weight: 700; font-size: 1.0625rem; color: var(--text); width: 30%; }
+.roles td { width: 35%; }
+.roles .roles__us th, .roles .roles__us td { background: var(--night); color: #fff; border-bottom-color: var(--gold); }
+.roles .roles__us th { color: var(--gold-soft); }
+.source { margin-top: 1.1rem; font-size: 0.9375rem; }
+.source a { display: inline-block; padding-block: 0.35rem; color: var(--gold-soft); text-underline-offset: 0.25em; }
+.note { margin-top: 1.75rem; font-size: 0.875rem; color: var(--muted-light); }
+.work--3 { grid-template-columns: repeat(3, 1fr); margin-top: clamp(1.25rem, 2.2vw, 2rem); }
+.related__title { font-size: 1.375rem; margin-bottom: 1.25rem; }
+.related__card { gap: 0.4rem; text-decoration: none; transition: border-color 0.18s ease; }
+.related__card strong { font-family: var(--serif); font-size: 1.125rem; color: var(--text); }
+.related__card span { color: var(--muted); }
+.related__card:hover { border-color: var(--gold); }
+.footer__sectors { margin-right: auto; }
+p.founder__name { font-family: var(--serif); font-weight: 700; color: var(--text); }
+@container (min-width: 1160px) { .cases.cases--2 { grid-template-columns: repeat(2, 1fr); } }
+@container (max-width: 700px) {
+  .roles thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .roles, .roles tbody, .roles tr, .roles th, .roles td { display: block; width: auto; }
+  .roles tr { padding-block: 1rem; border-bottom: 1px solid var(--line); }
+  .roles th, .roles td, .roles tbody th { border: 0; padding: 0.15rem 0; width: auto; }
+  .roles td::before { content: attr(data-l) ": "; font-weight: 700; color: var(--accent); }
+  .roles .roles__us { background: var(--night); padding-inline: 1rem; }
+  .roles .roles__us td::before { color: var(--gold-soft); }
+  .work--3 { grid-template-columns: repeat(2, 1fr); }
+}
+/* end sector pages */
+
 /* ----------------------------------------------------------------- cases */
 
 .cases { display: grid; gap: clamp(1.25rem, 2.2vw, 2rem); }

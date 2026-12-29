@@ -37,4 +37,58 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://www.ownexis.com/owners-rep-hotels/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ownexis.com/owners-rep-hotels/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ownexis.com/es/owners-rep-hoteles/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ownexis.com/owners-rep-hotels/"/>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.ownexis.com/es/owners-rep-hoteles/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ownexis.com/owners-rep-hotels/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ownexis.com/es/owners-rep-hoteles/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ownexis.com/owners-rep-hotels/"/>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.ownexis.com/owners-rep-restaurants/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ownexis.com/owners-rep-restaurants/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ownexis.com/es/owners-rep-restaurantes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ownexis.com/owners-rep-restaurants/"/>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.ownexis.com/es/owners-rep-restaurantes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ownexis.com/owners-rep-restaurants/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ownexis.com/es/owners-rep-restaurantes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ownexis.com/owners-rep-restaurants/"/>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.ownexis.com/owners-rep-luxury-homes-marbella/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ownexis.com/owners-rep-luxury-homes-marbella/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ownexis.com/es/owners-rep-vivienda-lujo-marbella/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ownexis.com/owners-rep-luxury-homes-marbella/"/>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.ownexis.com/es/owners-rep-vivienda-lujo-marbella/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ownexis.com/owners-rep-luxury-homes-marbella/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ownexis.com/es/owners-rep-vivienda-lujo-marbella/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ownexis.com/owners-rep-luxury-homes-marbella/"/>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
 </urlset>
