@@ -551,6 +551,28 @@ main.page { display: block; }
 .res__card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 1rem; }
 .res__role { margin-top: 0.35rem; font-weight: 700; color: var(--accent); font-size: 0.9375rem; }
 .faq > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+.vs__head { margin-top: clamp(2.5rem, 4.5vw, 4rem); margin-bottom: 1.5rem; max-width: 46rem; }
+.vs__title { font-size: clamp(1.5rem, 2.2vw, 1.875rem); line-height: 1.2; margin-bottom: 0.6rem; }
+.vs__head p { color: var(--text-soft); }
+.vs { width: 100%; border-collapse: collapse; text-align: left; table-layout: fixed; }
+.vs th, .vs td { padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.5; color: var(--text-soft); }
+.vs thead th { font-family: var(--serif); font-size: 1.0625rem; color: var(--text); vertical-align: bottom; }
+.vs tbody th { width: 24%; font-weight: 700; color: var(--accent); }
+.vs thead td { width: 24%; }
+.vs tr > :last-child { background: var(--night); color: #fff; border-bottom-color: var(--night-line); }
+.vs thead th:last-child { color: var(--gold-soft); font-size: 1.25rem; border-top: 3px solid var(--gold); }
+.vs tbody td:last-child { font-weight: 700; }
+.vs__end { margin-top: 1.75rem; font-family: var(--serif); font-weight: 700; font-size: clamp(1.1875rem, 1.7vw, 1.4375rem); line-height: 1.35; color: var(--text); max-width: 46rem; text-wrap: balance; }
+.vs__note { margin-top: 0.75rem; max-width: 46rem; color: var(--text-soft); }
+@container (max-width: 700px) {
+  .vs thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .vs, .vs tbody, .vs tr, .vs tbody th, .vs td { display: block; width: auto; }
+  .vs tr { margin-bottom: 1.25rem; }
+  .vs tbody th { border: 0; padding: 0 0 0.4rem; }
+  .vs td { border: 1px solid var(--line); padding: 0.7rem 1rem; }
+  .vs td::before { content: attr(data-l); display: block; font-size: 0.875rem; font-weight: 700; color: var(--muted); }
+  .vs td:last-child::before { color: var(--gold-soft); }
+}
 .hero__photo { margin: 2rem 0 0; }
 .hero__photo img { width: 100%; max-width: 62.5rem; height: auto; }
 .hero__photo figcaption { margin-top: 0.6rem; font-size: 0.875rem; color: var(--muted-light); }
