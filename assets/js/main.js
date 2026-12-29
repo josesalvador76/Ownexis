@@ -31,3 +31,10 @@
   var year = document.querySelector('[data-year]');
   if (year) { year.textContent = String(new Date().getFullYear()); }
 })();
+
+/* Remember the language the visitor picks, so it wins over the automatic one next time. */
+document.querySelectorAll('a[hreflang]').forEach(function (link) {
+  link.addEventListener('click', function () {
+    try { localStorage.setItem('ownexis-lang', link.getAttribute('hreflang')); } catch (e) {}
+  });
+});

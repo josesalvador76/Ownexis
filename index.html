@@ -3,6 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Language on arrival. Spain and Spanish-speaking countries go to /es/, everyone else stays in English.
+   The country comes from the device time zone: no external service, nothing leaves the browser.
+   A language picked by the visitor always wins (saved by assets/js/main.js). Links to /?lang=en stay in English. */
+(function () {
+  try {
+    if (/[?&]lang=en\b/.test(location.search)) return;
+    var saved = null;
+    try { saved = localStorage.getItem('ownexis-lang'); } catch (e) {}
+    if (saved === 'en') return;
+    if (saved !== 'es') {
+      if (document.referrer.indexOf(location.origin + '/') === 0) return;
+      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      var zones = ' Europe/Madrid Africa/Ceuta Atlantic/Canary Africa/Malabo Mexico/General Mexico/BajaNorte Mexico/BajaSur Cuba Chile/Continental Chile/EasterIsland Pacific/Easter Pacific/Galapagos ';
+      var america = ' Mexico_City Cancun Merida Monterrey Matamoros Chihuahua Ciudad_Juarez Ojinaga Mazatlan Bahia_Banderas Hermosillo Tijuana Ensenada Santa_Isabel Guatemala El_Salvador Tegucigalpa Managua Costa_Rica Panama Havana Santo_Domingo Puerto_Rico Caracas Bogota Guayaquil Lima La_Paz Asuncion Montevideo Santiago Punta_Arenas Coyhaique Buenos_Aires Catamarca Cordoba Jujuy Mendoza Rosario ';
+      var spanish = zones.indexOf(' ' + tz + ' ') > -1 || tz.indexOf('America/Argentina/') === 0 ||
+        (tz.indexOf('America/') === 0 && america.indexOf(' ' + tz.slice(8) + ' ') > -1);
+      /* Some Windows PCs in Spain report Europe/Paris: there, the browser language decides. */
+      if (tz === 'Europe/Paris' && /^(es|ca|eu|gl)\b/i.test(navigator.language || '')) spanish = true;
+      if (!spanish) return;
+    }
+    location.replace('es/' + location.search + location.hash);
+  } catch (e) {}
+})();
+</script>
 <title>Ownexis — Owner's Representation for hospitality, F&amp;B, commercial and residential</title>
 <meta name="description" content="Ownexis is an independent owner's representation practice based in Spain. One accountable advisor protecting the owner's interest across hotels, restaurants, offices and residential — from concept to completion.">
 <link rel="canonical" href="https://www.ownexis.com/">
