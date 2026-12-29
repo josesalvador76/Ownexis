@@ -176,7 +176,7 @@ actuales están protegidos contra copia, impresión y edición.
   a 1600 px o más.
 - **Retrato del director** (`assets/img/founder.jpg`): igual que en el dossier,
   mejorar la resolución si hay un archivo mejor.
-- **Cifras del director**: verificar «30+ proyectos entregados» y «50 M€ de
+- **Cifras del director**: verificar «40+ proyectos entregados» y «50 M€ de
   valor del proyecto mayor» antes de publicar, como ya se apuntó en las notas del
   dossier.
 - **Aviso legal y política de privacidad**: si el sitio va a recoger datos o
