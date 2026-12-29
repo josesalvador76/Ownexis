@@ -70,8 +70,9 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
+  --bar-h: calc(4.25rem + 1px);
   scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: var(--bar-h);
   -webkit-text-size-adjust: 100%;
   /* 16px up to 1600px wide, then grows gently: 17.4px at 2560, 21px at 5120 */
   font-size: clamp(100%, calc(85.8% + 0.142vw), 131%);
@@ -127,6 +128,8 @@ p { margin: 0; }
 }
 
 .section { padding-block: var(--section-y); container-type: inline-size; }
+/* A section reached from the menu fills the window: nothing of the next one shows until the visitor scrolls */
+.section:target { min-height: calc(100vh - var(--bar-h)); display: flex; flex-direction: column; justify-content: center; }
 .section--cream { background: var(--bg-alt); }
 .section--ink   { background: var(--night); color: var(--muted-light); }
 .section--ink .section-title { color: #fff; }
@@ -708,6 +711,7 @@ ol.grid { list-style: none; margin: 0; padding: 0; }
   .masthead, .hero__actions, .review__cta, .contact__actions { display: none !important; }
   body { background: #fff; color: #000; }
   .section { padding-block: 1.5rem; }
+  .section:target { min-height: 0; display: block; }
   .hero, .section--ink, .footer, .case__lesson { background: #fff !important; color: #000 !important; }
   .hero__focus, .review__col h3, .case__lead, .section--ink .ticks li { color: #000 !important; }
   .hero__title, .contact__title, .section--ink .capability h3 { color: #000 !important; }
