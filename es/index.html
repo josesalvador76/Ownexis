@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ownexis — Representación de la propiedad en hotelería, restauración, comercial y residencial</title>
-<meta name="description" content="Ownexis es una práctica independiente de representación de la propiedad con sede en España. Un único asesor responsable que protege el interés del cliente en hoteles, restaurantes, oficinas y residencial, del concepto a la entrega.">
+<title>Ownexis | Representación de la propiedad en hoteles y restaurantes</title>
+<meta name="description" content="Revisión independiente, del lado de la propiedad, antes de firmar un local, aprobar un presupuesto o elegir constructora. Hoteles, restaurantes, oficinas y vivienda.">
 <link rel="canonical" href="https://www.ownexis.com/es/">
 <link rel="alternate" hreflang="en" href="https://www.ownexis.com/">
 <link rel="alternate" hreflang="es" href="https://www.ownexis.com/es/">
@@ -18,6 +18,9 @@
 <meta property="og:description" content="Un único asesor responsable, que protege el interés del cliente, desde el concepto a la entrega.">
 <meta property="og:url" content="https://www.ownexis.com/es/">
 <meta property="og:image" content="https://www.ownexis.com/assets/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ownexis, representación de la propiedad">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="../favicon.ico" sizes="any">
@@ -25,10 +28,19 @@
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <meta name="theme-color" content="#202028">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400;1,700&family=Carlito:ital,wght@0,400;0,700;1,400&display=swap">
-<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="preload" href="../assets/fonts/caladea-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/carlito-400.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* Appearance before first paint: light, dark or automatic (follows the device). */
+(function () {
+  var pref = 'auto', root = document.documentElement;
+  try { pref = localStorage.getItem('ownexis-theme') || 'auto'; } catch (e) {}
+  var dark = pref === 'dark' || (pref !== 'light' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  root.setAttribute('data-theme', dark ? 'dark' : 'light');
+  root.setAttribute('data-theme-pref', pref);
+})();
+</script>
+<link rel="stylesheet" href="../assets/css/styles.css?v=2">
 
 <script type="application/ld+json">
 {
@@ -56,18 +68,20 @@
 <header class="masthead">
   <div class="shell masthead__inner">
     <a class="masthead__logo" href="./" aria-label="Ownexis — inicio">
-      <img src="../assets/img/logo-horizontal.png" alt="Ownexis" width="900" height="244">
+      <img class="logo-light" src="../assets/img/logo-horizontal-620.webp" alt="Ownexis" width="620" height="120">
+      <img class="logo-dark" src="../assets/img/logo-horizontal-light-620.webp" alt="Ownexis" width="620" height="118" loading="lazy">
     </a>
 
     <nav class="nav" id="nav" aria-label="Principal">
-      <a href="#review">Segunda opinión</a>
+      <a href="#cases">Conocimiento por experiencia</a>
       <a href="#sectors">Sectores</a>
       <a href="#method">Metodología</a>
       <a href="#services">Servicios</a>
       <a href="#founder">Director</a>
-      <a href="#cases">Conocimiento por experiencia</a>
       <a href="#work">Proyectos</a>
       <a href="#contact">Contacto</a>
+      <a class="nav__extra" href="../assets/docs/Ownexis-Dossier-ES.pdf" download>Dossier (PDF)</a>
+      <a class="btn btn--gold nav__cta" href="#review">Segunda opinión</a>
     </nav>
 
     <div class="masthead__aside">
@@ -76,7 +90,17 @@
         <span class="lang__sep" aria-hidden="true">/</span>
         <span aria-current="true">ES</span>
       </p>
-      <a class="btn btn--ghost" href="../assets/docs/Ownexis-Dossier-ES.pdf" download>Dossier (PDF)</a>
+      <div class="theme">
+        <button class="theme__btn" type="button" aria-expanded="false" aria-controls="theme-menu" aria-label="Apariencia" title="Apariencia">
+          <svg class="icon i-light" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg><svg class="icon i-dark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.2A8 8 0 1 1 9.8 4a6.4 6.4 0 0 0 10.2 10.2z"/></svg><svg class="icon i-auto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+        </button>
+        <div class="theme__menu" id="theme-menu" role="group" aria-label="Apariencia" hidden>
+          <button type="button" data-theme-set="light" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>Claro</button>
+          <button type="button" data-theme-set="dark" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.2A8 8 0 1 1 9.8 4a6.4 6.4 0 0 0 10.2 10.2z"/></svg>Oscuro</button>
+          <button type="button" data-theme-set="auto" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>Automático</button>
+        </div>
+      </div>
+      <a class="btn btn--gold masthead__cta" href="#review">Segunda opinión</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menú">
         <span></span>
       </button>
@@ -89,26 +113,27 @@
   <!-- hero ------------------------------------------------------------- -->
   <section class="hero">
     <div class="shell">
-      <img class="hero__iso" src="../assets/img/isotype-light.png" alt="" aria-hidden="true" width="600" height="521">
+      <img class="hero__iso" src="../assets/img/isotype-light-600.webp" alt="" aria-hidden="true" width="600" height="521">
       <div class="hero__inner">
         <h1 class="hero__title">Representación de la propiedad<em>Práctica Integral</em></h1>
         <p class="hero__lead">Un único asesor responsable, que protege el interés del cliente, desde el concepto a la entrega.</p>
         <p class="hero__focus">Antes de firmar un local, aprobar un presupuesto o elegir constructora: una revisión independiente, del lado de la propiedad.</p>
         <div class="hero__actions">
           <a class="btn btn--light" href="#review">Pedir una segunda opinión</a>
-          <a class="btn btn--outline-light" href="#contact">Hablemos</a>
+          <a class="btn btn--outline-light" href="#cases">Ver los tres casos</a>
           <a class="btn btn--outline-light" href="../assets/docs/Ownexis-Dossier-ES.pdf" download>Descargar el dossier</a>
         </div>
       </div>
 
       <div class="hero__sectors">
-        <div><span>01</span>Hotelería</div>
-        <div><span>02</span>Restauración</div>
-        <div><span>03</span>Comercial</div>
-        <div><span>04</span>Residencial</div>
+        <div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 18.5h18M5 18.5a7 7 0 0 1 14 0M12 11.5V8.5M10 8.5h4"/></svg>Hotelería</div>
+        <div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3v18M4.5 3v4.5a2.5 2.5 0 0 0 5 0V3M17.5 21V3c-2.2 1.6-3 4.4-3 8h3"/></svg>Restauración</div>
+        <div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 21h18M5 21V4h9v17M14 9.5h5V21M8 8h3M8 12h3M8 16h3"/></svg>Comercial</div>
+        <div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 11.5 12 4.5l8.5 7M6 9.7V20.5h12V9.7M10 20.5v-6h4v6"/></svg>Residencial</div>
       </div>
     </div>
   </section>
+
 
   <!-- misión ----------------------------------------------------------- -->
   <section class="section" id="mission" aria-labelledby="mission-title">
@@ -122,17 +147,95 @@
         </blockquote>
       </div>
       <figure>
-        <img src="../assets/img/hero.jpg" width="1400" height="788" alt="Terraza y piscina de un proyecto hotelero entregado" loading="lazy">
+        <img src="../assets/img/hero-1400.webp" width="1400" height="788" srcset="../assets/img/hero-640.webp 640w, ../assets/img/hero-1000.webp 1000w, ../assets/img/hero-1400.webp 1400w" sizes="(min-width: 3200px) 25vw, (min-width: 860px) 50vw, 92vw" alt="Terraza y piscina de un proyecto hotelero entregado" loading="lazy" decoding="async">
       </figure>
     </div>
   </section>
+
+
+  <!-- cases ------------------------------------------------------------ -->
+  <section class="section section--cream" id="cases" aria-labelledby="cases-title">
+    <div class="shell">
+      <div class="section-head">
+        <p class="eyebrow">Experiencias</p>
+        <h2 class="section-title" id="cases-title">Tres proyectos, tres lecciones que hoy aplicamos</h2>
+      </div>
+
+      <div class="cases">
+        <article class="case">
+          <img src="../assets/img/projects/eva-estepona-interior-1600.webp" srcset="../assets/img/projects/eva-estepona-interior-480.webp 480w, ../assets/img/projects/eva-estepona-interior-800.webp 800w, ../assets/img/projects/eva-estepona-interior-1200.webp 1200w, ../assets/img/projects/eva-estepona-interior-1600.webp 1600w" sizes="(min-width: 1240px) 31vw, (min-width: 740px) 40vw, 92vw" alt="Sala del EVA Beach Club, Estepona" width="1600" height="873" loading="lazy" decoding="async">
+          <div class="case__body">
+            <h3 class="case__name">EVA Beach Club</h3>
+            <p class="case__place">Estepona · más de 5.000 m² · hoy NUBE</p>
+            <dl class="case__facts">
+              <div><dt>Mi rol</dt><dd>Senior Construction Project Director, Bulldozer Group (Dubái)</dd></div>
+              <div><dt>El reto de la propiedad</dt><dd>Delegar toda la ejecución del proyecto, de la elección de empresas a la obra.</dd></div>
+              <div><dt>Qué hice</dt><dd><ul class="ticks">
+                <li>Selección de las empresas de carpintería a medida, FF&amp;E, OS&amp;E, cocina, sonido, audiovisuales y materiales.</li>
+                <li>Control del CAPEX y del calendario (Gantt), y supervisión de toda la construcción.</li>
+                <li>Reuniones continuas con los propietarios y socios del proyecto.</li>
+              </ul></dd></div>
+            </dl>
+          </div>
+          <div class="case__lesson">
+            <p class="case__label">Lo que aplicamos hoy en Ownexis</p>
+            <p class="case__lead">Entrar antes de firmar el alquiler o contratar empresas.</p>
+            <p>Negociar las condiciones del local con el calendario de obra delante evita conflictos en los plazos de entrega o de apertura.</p>
+          </div>
+        </article>
+        <article class="case">
+          <img src="../assets/img/projects/lena-dubai-bar-1600.webp" srcset="../assets/img/projects/lena-dubai-bar-480.webp 480w, ../assets/img/projects/lena-dubai-bar-800.webp 800w, ../assets/img/projects/lena-dubai-bar-1200.webp 1200w, ../assets/img/projects/lena-dubai-bar-1600.webp 1600w" sizes="(min-width: 1240px) 31vw, (min-width: 740px) 40vw, 92vw" alt="Barra del restaurante Leña, Dubái" width="1600" height="896" loading="lazy" decoding="async">
+          <div class="case__body">
+            <h3 class="case__name">Leña &amp; Smoked Room<sup title="Una estrella Michelin">★</sup></h3>
+            <p class="case__place">Dubái · 1.200 m² · 150 plazas en sala, 140 en terraza y 40 en barra · Smoked Room: 14 plazas y una estrella Michelin</p>
+            <dl class="case__facts">
+              <div><dt>Mi rol</dt><dd>Director de Desarrollo Internacional, Grupo Dani García</dd></div>
+              <div><dt>El reto de la propiedad</dt><dd>Desarrollar el primer Leña fuera de España con los mismos estándares de la marca, cuando la propiedad quería trabajar con los contratistas de su país.</dd></div>
+              <div><dt>Qué hice</dt><dd><ul class="ticks">
+                <li>Viajes constantes a Dubái para supervisar todo el desarrollo del diseño y la obra.</li>
+                <li>Licitación y selección de la constructora, tras conseguir la aprobación de la propiedad para trabajar con empresas y contratistas locales.</li>
+                <li>Diseño completo de la cocina y el back of house para la máxima eficiencia operativa.</li>
+              </ul></dd></div>
+            </dl>
+          </div>
+          <div class="case__lesson">
+            <p class="case__label">Lo que aplicamos hoy en Ownexis</p>
+            <p class="case__lead">Construir con equipos locales.</p>
+            <p>Cada país tiene sus normas. Seleccionar empresas que ya las dominan, en lugar de trasladar a los proveedores de origen, mejoró el proceso, el plazo y el coste.</p>
+          </div>
+        </article>
+        <article class="case">
+          <img src="../assets/img/projects/renaissance-santiago-exterior-1300.webp" srcset="../assets/img/projects/renaissance-santiago-exterior-480.webp 480w, ../assets/img/projects/renaissance-santiago-exterior-800.webp 800w, ../assets/img/projects/renaissance-santiago-exterior-1200.webp 1200w, ../assets/img/projects/renaissance-santiago-exterior-1300.webp 1300w" sizes="(min-width: 1240px) 31vw, (min-width: 740px) 40vw, 92vw" alt="Fachada del Hotel Renaissance Santiago, Vitacura" width="1300" height="1006" loading="lazy" decoding="async">
+          <div class="case__body">
+            <h3 class="case__name">Renaissance Santiago Hotel</h3>
+            <p class="case__place">Vitacura, Santiago de Chile · 5 estrellas · 181 habitaciones</p>
+            <dl class="case__facts">
+              <div><dt>Mi rol</dt><dd>Administrador y gerente de proyecto para el cliente, Altamira Grupo Inmobiliario</dd></div>
+              <div><dt>El reto de la propiedad</dt><dd>Convertir un proyecto inmobiliario en uno comercial y obtener la certificación LEED Gold.</dd></div>
+              <div><dt>Qué hice</dt><dd><ul class="ticks">
+                <li>Supervisión de todas las áreas de la construcción hasta lograr LEED Gold: el primer hotel de Chile en conseguirlo.</li>
+                <li>Importación de materiales de varios países para reducir el coste de construcción.</li>
+                <li>Revisión municipal superada en la primera visita, lo que acortó el plazo de apertura.</li>
+              </ul></dd></div>
+            </dl>
+          </div>
+          <div class="case__lesson">
+            <p class="case__label">Lo que aplicamos hoy en Ownexis</p>
+            <p class="case__lead">Decidir el uso del activo, diseño y características.</p>
+            <p>El propietario debe tenerlo claro antes de iniciar el proyecto: cambiar de rumbo con el proyecto en marcha tiene un coste altísimo.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
 
   <!-- second opinion --------------------------------------------------- -->
   <section class="section section--ink" id="review" aria-labelledby="review-title">
     <div class="shell">
       <div class="section-head">
         <p class="eyebrow">Segunda opinión</p>
-        <h2 class="section-title" id="review-title" style="color:#fff">Una revisión independiente antes de decidir</h2>
+        <h2 class="section-title" id="review-title">Una revisión independiente antes de decidir</h2>
         <p class="section-intro">Para propietarios e inversores ante una decisión difícil de revertir, y para proyectos en marcha que necesitan otra mirada.</p>
       </div>
 
@@ -170,8 +273,9 @@
     </div>
   </section>
 
+
   <!-- sectores --------------------------------------------------------- -->
-  <section class="section section--cream" id="sectors" aria-labelledby="sectors-title">
+  <section class="section" id="sectors" aria-labelledby="sectors-title">
     <div class="shell">
       <div class="section-head">
         <p class="eyebrow">Sectores en los que trabajamos</p>
@@ -179,50 +283,15 @@
         <p class="section-intro">Estamos especializados en desarrollo hotelero, restauración, comercial y residencial.</p>
       </div>
 
-      <div class="grid grid--4">
+      <div class="grid grid--4" id="scope">
         <article class="card">
+          <svg class="icon card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 18.5h18M5 18.5a7 7 0 0 1 14 0M12 11.5V8.5M10 8.5h4"/></svg>
           <h3 class="card__title">Hotelería</h3>
           <ul class="ticks">
             <li>Hoteles y resorts, de marca o independientes.</li>
             <li>Conviven bajo un mismo techo varios proyectos casi autónomos.</li>
           </ul>
-        </article>
-        <article class="card">
-          <h3 class="card__title">Restauración</h3>
-          <ul class="ticks">
-            <li>Restaurantes, bares y puntos de venta.</li>
-            <li>El corazón del proyecto está en la cocina y las zonas de servicio.</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3 class="card__title">Comercial</h3>
-          <ul class="ticks">
-            <li>Oficinas y uso mixto.</li>
-            <li>Coste, plazo y entrega lista para el inquilino tienen que traducirse en espacios funcionales.</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3 class="card__title">Residencial</h3>
-          <ul class="ticks">
-            <li>Vivienda prime y branded residences.</li>
-            <li>El diseño y la calidad del detalle marcan la diferencia del proyecto.</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- alcance ---------------------------------------------------------- -->
-  <section class="section" id="scope" aria-labelledby="scope-title">
-    <div class="shell">
-      <div class="section-head">
-        <p class="eyebrow">Alcance por sector</p>
-        <h2 class="section-title" id="scope-title">Partidas que un mandato cubre con más frecuencia en cada sector</h2>
-      </div>
-
-      <div class="grid grid--4">
-        <article class="card">
-          <h3 class="card__title">Hotelería</h3>
+          <p class="card__label">Lo que más cubre un mandato</p>
           <ul class="ticks">
             <li>Revisión y supervisión de los estándares de marca y del cumplimiento del PIP.</li>
             <li>Control de la compra de FF&amp;E y OS&amp;E.</li>
@@ -230,7 +299,13 @@
           </ul>
         </article>
         <article class="card">
+          <svg class="icon card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3v18M4.5 3v4.5a2.5 2.5 0 0 0 5 0V3M17.5 21V3c-2.2 1.6-3 4.4-3 8h3"/></svg>
           <h3 class="card__title">Restauración</h3>
+          <ul class="ticks">
+            <li>Restaurantes, bares y puntos de venta.</li>
+            <li>El corazón del proyecto está en la cocina y las zonas de servicio.</li>
+          </ul>
+          <p class="card__label">Lo que más cubre un mandato</p>
           <ul class="ticks">
             <li>Revisión y supervisión del interiorismo, del back of house y del diseño de cocinas.</li>
             <li>Iluminación.</li>
@@ -239,14 +314,26 @@
           </ul>
         </article>
         <article class="card">
+          <svg class="icon card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 21h18M5 21V4h9v17M14 9.5h5V21M8 8h3M8 12h3M8 16h3"/></svg>
           <h3 class="card__title">Comercial</h3>
+          <ul class="ticks">
+            <li>Oficinas y uso mixto.</li>
+            <li>Coste, plazo y entrega lista para el inquilino tienen que traducirse en espacios funcionales.</li>
+          </ul>
+          <p class="card__label">Lo que más cubre un mandato</p>
           <ul class="ticks">
             <li>Revisión y control de la reforma y el fit-out de edificios de oficinas y uso mixto.</li>
             <li>Auditoría de los proyectos de contratistas especializados.</li>
           </ul>
         </article>
         <article class="card">
+          <svg class="icon card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 11.5 12 4.5l8.5 7M6 9.7V20.5h12V9.7M10 20.5v-6h4v6"/></svg>
           <h3 class="card__title">Residencial</h3>
+          <ul class="ticks">
+            <li>Vivienda prime y branded residences.</li>
+            <li>El diseño y la calidad del detalle marcan la diferencia del proyecto.</li>
+          </ul>
+          <p class="card__label">Lo que más cubre un mandato</p>
           <ul class="ticks">
             <li>Viviendas y marcas residenciales ejecutadas con el diseño y los materiales acordados.</li>
             <li>Reducir el presupuesto sin perder calidad.</li>
@@ -255,6 +342,7 @@
       </div>
     </div>
   </section>
+
 
   <!-- metodología ------------------------------------------------------ -->
   <section class="section section--cream" id="method" aria-labelledby="method-title">
@@ -265,7 +353,7 @@
         <p class="section-intro">La clave es mantener el mismo criterio en todos los sectores: supervisión profesional del activo de principio a fin, protegiendo al cliente en cada etapa. Recorra todo el camino o solo la fase que concentra el riesgo.</p>
       </div>
 
-      <ol class="grid grid--4" style="list-style:none;margin:0;padding:0">
+      <ol class="grid grid--4">
         <li class="card">
           <span class="card__step">01</span>
           <h3 class="card__title">Estrategia y viabilidad</h3>
@@ -301,6 +389,58 @@
       </ol>
     </div>
   </section>
+
+
+  <!-- servicios principales -------------------------------------------- -->
+  <section class="section section--ink" id="services" aria-labelledby="services-title">
+    <div class="shell">
+      <div class="section-head">
+        <p class="eyebrow">Servicios principales</p>
+        <h2 class="section-title" id="services-title">La supervisión que funciona en cualquier sector</h2>
+        <p class="section-intro">Sea cual sea el tipo de activo, la propiedad necesita las mismas nueve capacidades bajo una única línea de responsabilidad.</p>
+      </div>
+
+      <div class="capabilities">
+        <article class="capability">
+          <h3>Negociación de arrendamientos</h3>
+          <p>Condiciones y plazos de entrega favorables a la propiedad, convertidos en un briefing ejecutable. Nunca firme solo con la perspectiva de un abogado.</p>
+        </article>
+        <article class="capability">
+          <h3>Planificación y control de plazos</h3>
+          <p>Preparación y gestión exigente del calendario para cerrar las desviaciones antes de que se produzcan.</p>
+        </article>
+        <article class="capability">
+          <h3>Supervisión del diseño</h3>
+          <p>Revisión crítica del anteproyecto, del proyecto básico y del proyecto de ejecución frente al briefing y al estándar.</p>
+        </article>
+        <article class="capability">
+          <h3>Coordinación de diseño</h3>
+          <p>Coordinamos al estudio de diseño, a los ingenieros y a la constructora para que los planos salgan a tiempo y coincidan en obra.</p>
+        </article>
+        <article class="capability">
+          <h3>Constructora y control de obra</h3>
+          <p>Supervisión en obra para ajustar los trabajos a los planos, la calidad, el coste y el plazo a lo largo de toda la construcción.</p>
+        </article>
+        <article class="capability">
+          <h3>Control de costes y auditoría económica</h3>
+          <p>Revisión y control de mediciones y presupuestos, con ingeniería, revisión de certificaciones y coste hasta terminación.</p>
+        </article>
+        <article class="capability">
+          <h3>Compras independientes</h3>
+          <p>Toda compra se gestiona del lado de la propiedad, al margen de cualquier interés de constructoras o proveedores.</p>
+        </article>
+        <article class="capability">
+          <h3>Licencias y Administración</h3>
+          <p>Sostenemos el calendario de aprobaciones frente al programa, coordinando organismos e inspecciones.</p>
+        </article>
+        <article class="capability">
+          <h3>Preapertura y entrega</h3>
+          <p>Puesta en marcha, repaso de remates y una entrega auditable: listo de verdad para abrir, vender u ocupar.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
 
   <!-- formación del equipo --------------------------------------------- -->
   <section class="section" id="team" aria-labelledby="team-title">
@@ -352,165 +492,9 @@
     </div>
   </section>
 
-  <!-- servicios principales -------------------------------------------- -->
-  <section class="section section--ink" id="services" aria-labelledby="services-title">
-    <div class="shell">
-      <div class="section-head">
-        <p class="eyebrow">Servicios principales</p>
-        <h2 class="section-title" id="services-title" style="color:#fff">La supervisión que funciona en cualquier sector</h2>
-        <p class="section-intro">Sea cual sea el tipo de activo, la propiedad necesita las mismas nueve capacidades bajo una única línea de responsabilidad.</p>
-      </div>
-
-      <div class="capabilities">
-        <article class="capability">
-          <h3>Negociación de arrendamientos</h3>
-          <p>Condiciones y plazos de entrega favorables a la propiedad, convertidos en un briefing ejecutable. Nunca firme solo con la perspectiva de un abogado.</p>
-        </article>
-        <article class="capability">
-          <h3>Planificación y control de plazos</h3>
-          <p>Preparación y gestión exigente del calendario para cerrar las desviaciones antes de que se produzcan.</p>
-        </article>
-        <article class="capability">
-          <h3>Supervisión del diseño</h3>
-          <p>Revisión crítica del anteproyecto, del proyecto básico y del proyecto de ejecución frente al briefing y al estándar.</p>
-        </article>
-        <article class="capability">
-          <h3>Coordinación de diseño</h3>
-          <p>Coordinamos al estudio de diseño, a los ingenieros y a la constructora para que los planos salgan a tiempo y coincidan en obra.</p>
-        </article>
-        <article class="capability">
-          <h3>Constructora y control de obra</h3>
-          <p>Supervisión en obra para ajustar los trabajos a los planos, la calidad, el coste y el plazo a lo largo de toda la construcción.</p>
-        </article>
-        <article class="capability">
-          <h3>Control de costes y auditoría económica</h3>
-          <p>Revisión y control de mediciones y presupuestos, con ingeniería, revisión de certificaciones y coste hasta terminación.</p>
-        </article>
-        <article class="capability">
-          <h3>Compras independientes</h3>
-          <p>Toda compra se gestiona del lado de la propiedad, al margen de cualquier interés de constructoras o proveedores.</p>
-        </article>
-        <article class="capability">
-          <h3>Licencias y Administración</h3>
-          <p>Sostenemos el calendario de aprobaciones frente al programa, coordinando organismos e inspecciones.</p>
-        </article>
-        <article class="capability">
-          <h3>Preapertura y entrega</h3>
-          <p>Puesta en marcha, repaso de remates y una entrega auditable: listo de verdad para abrir, vender u ocupar.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- dirección -------------------------------------------------------- -->
-  <section class="section" id="founder" aria-labelledby="founder-title">
-    <div class="shell">
-      <div class="section-head">
-        <p class="eyebrow">La experiencia detrás de Ownexis</p>
-      </div>
-
-      <div class="founder">
-        <figure class="founder__portrait" style="margin:0">
-          <img src="../assets/img/founder.jpg" alt="José Antonio Salvador, director de Ownexis" width="900" height="1125" loading="lazy">
-        </figure>
-        <div>
-          <h2 class="founder__name" id="founder-title">José Antonio Salvador</h2>
-          <p class="founder__role">Director</p>
-          <div class="founder__bio">
-            <p>Arquitecto titulado en la Universidad de Miami (FL) y graduado en International Business por Boston University.</p>
-            <p>Co-propietario de hotel de cinco estrellas y restaurantes. Con una trayectoria contrastada en el desarrollo y la explotación de negocios de construcción e inmobiliarios, y en la entrega de proyectos junto a firmas y compañías de primer nivel en Madrid, Lima, Marbella, Ibiza, Dubái, París, Miami, Budapest, Santiago de Chile y Bodrum.</p>
-            <p>Un profesional que entiende los dos lados de la mesa: con experiencia directa como propietario, promotor y operador, y enfocado en proteger la inversión, gestionar el riesgo y entregar resultados excepcionales.</p>
-          </div>
-
-          <div class="stats">
-            <div><b>25+</b><span>Años de experiencia</span></div>
-            <div><b>30+</b><span>Proyectos entregados</span></div>
-            <div><b>50 M€</b><span>Valor proyecto mayor</span></div>
-            <div><b>4</b><span>Sectores cubiertos</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- cases ------------------------------------------------------------ -->
-  <section class="section section--cream" id="cases" aria-labelledby="cases-title">
-    <div class="shell">
-      <div class="section-head">
-        <p class="eyebrow">Experiencias</p>
-        <h2 class="section-title" id="cases-title">Tres proyectos, tres lecciones que hoy aplicamos</h2>
-      </div>
-
-      <div class="cases">
-        <article class="case">
-          <img src="../assets/img/projects/eva-estepona-interior.jpg" alt="Sala del EVA Beach Club, Estepona" width="1600" height="873" loading="lazy">
-          <div class="case__body">
-            <h3 class="case__name">EVA Beach Club</h3>
-            <p class="case__place">Estepona · más de 5.000 m² · hoy NUBE</p>
-            <dl class="case__facts">
-              <div><dt>Mi rol</dt><dd>Senior Construction Project Director, Bulldozer Group (Dubái)</dd></div>
-              <div><dt>El reto de la propiedad</dt><dd>Delegar toda la ejecución del proyecto, de la elección de empresas a la obra.</dd></div>
-              <div><dt>Qué hice</dt><dd><ul class="ticks">
-                <li>Selección de las empresas de carpintería a medida, FF&amp;E, OS&amp;E, cocina, sonido, audiovisuales y materiales.</li>
-                <li>Control del CAPEX y del calendario (Gantt), y supervisión de toda la construcción.</li>
-                <li>Reuniones continuas con los propietarios y socios del proyecto.</li>
-              </ul></dd></div>
-            </dl>
-          </div>
-          <div class="case__lesson">
-            <p class="case__label">Lo que aplicamos hoy en Ownexis</p>
-            <p class="case__lead">Entrar antes de firmar el alquiler o contratar empresas.</p>
-            <p>Negociar las condiciones del local con el calendario de obra delante evita conflictos en los plazos de entrega o de apertura.</p>
-          </div>
-        </article>
-        <article class="case">
-          <img src="../assets/img/projects/lena-dubai-bar.jpg" alt="Barra del restaurante Leña, Dubái" width="1600" height="896" loading="lazy">
-          <div class="case__body">
-            <h3 class="case__name">Leña &amp; Smoked Room<sup title="Una estrella Michelin">★</sup></h3>
-            <p class="case__place">Dubái · 1.200 m² · 150 plazas en sala, 140 en terraza y 40 en barra · Smoked Room: 14 plazas y una estrella Michelin</p>
-            <dl class="case__facts">
-              <div><dt>Mi rol</dt><dd>Director de Desarrollo Internacional, Grupo Dani García</dd></div>
-              <div><dt>El reto de la propiedad</dt><dd>Desarrollar el primer Leña fuera de España con los mismos estándares de la marca, cuando la propiedad quería trabajar con los contratistas de su país.</dd></div>
-              <div><dt>Qué hice</dt><dd><ul class="ticks">
-                <li>Viajes constantes a Dubái para supervisar todo el desarrollo del diseño y la obra.</li>
-                <li>Licitación y selección de la constructora, tras conseguir la aprobación de la propiedad para trabajar con empresas y contratistas locales.</li>
-                <li>Diseño completo de la cocina y el back of house para la máxima eficiencia operativa.</li>
-              </ul></dd></div>
-            </dl>
-          </div>
-          <div class="case__lesson">
-            <p class="case__label">Lo que aplicamos hoy en Ownexis</p>
-            <p class="case__lead">Construir con equipos locales.</p>
-            <p>Cada país tiene sus normas. Seleccionar empresas que ya las dominan, en lugar de trasladar a los proveedores de origen, mejoró el proceso, el plazo y el coste.</p>
-          </div>
-        </article>
-        <article class="case">
-          <img src="../assets/img/projects/renaissance-santiago-exterior.jpg" alt="Fachada del Hotel Renaissance Santiago, Vitacura" width="1300" height="1006" loading="lazy">
-          <div class="case__body">
-            <h3 class="case__name">Renaissance Santiago Hotel</h3>
-            <p class="case__place">Vitacura, Santiago de Chile · 5 estrellas · 181 habitaciones</p>
-            <dl class="case__facts">
-              <div><dt>Mi rol</dt><dd>Administrador y gerente de proyecto para el cliente, Altamira Grupo Inmobiliario</dd></div>
-              <div><dt>El reto de la propiedad</dt><dd>Convertir un proyecto inmobiliario en uno comercial y obtener la certificación LEED Gold.</dd></div>
-              <div><dt>Qué hice</dt><dd><ul class="ticks">
-                <li>Supervisión de todas las áreas de la construcción hasta lograr LEED Gold: el primer hotel de Chile en conseguirlo.</li>
-                <li>Importación de materiales de varios países para reducir el coste de construcción.</li>
-                <li>Revisión municipal superada en la primera visita, lo que acortó el plazo de apertura.</li>
-              </ul></dd></div>
-            </dl>
-          </div>
-          <div class="case__lesson">
-            <p class="case__label">Lo que aplicamos hoy en Ownexis</p>
-            <p class="case__lead">Decidir el uso del activo, diseño y características.</p>
-            <p>El propietario debe tenerlo claro antes de iniciar el proyecto: cambiar de rumbo con el proyecto en marcha tiene un coste altísimo.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
 
   <!-- cómo trabajar ---------------------------------------------------- -->
-  <section class="section" id="engage" aria-labelledby="engage-title">
+  <section class="section section--cream" id="engage" aria-labelledby="engage-title">
     <div class="shell">
       <div class="section-head">
         <p class="eyebrow">Cómo trabajar con nosotros</p>
@@ -549,6 +533,37 @@
     </div>
   </section>
 
+
+  <!-- dirección -------------------------------------------------------- -->
+  <section class="section" id="founder" aria-labelledby="founder-title">
+    <div class="shell">
+
+      <div class="founder">
+        <figure class="founder__portrait">
+          <img src="../assets/img/founder-900.webp" srcset="../assets/img/founder-400.webp 400w, ../assets/img/founder-700.webp 700w, ../assets/img/founder-900.webp 900w" sizes="(min-width: 700px) 24rem, 16rem" alt="José Antonio Salvador, director de Ownexis" width="900" height="1125" loading="lazy" decoding="async">
+        </figure>
+        <div>
+          <p class="eyebrow">La experiencia detrás de Ownexis</p>
+          <h2 class="founder__name" id="founder-title">José Antonio Salvador</h2>
+          <p class="founder__role">Director</p>
+          <div class="founder__bio">
+            <p>Arquitecto titulado en la Universidad de Miami (FL) y graduado en International Business por Boston University.</p>
+            <p>Co-propietario de hotel de cinco estrellas y restaurantes. Con una trayectoria contrastada en el desarrollo y la explotación de negocios de construcción e inmobiliarios, y en la entrega de proyectos junto a firmas y compañías de primer nivel en Madrid, Lima, Marbella, Ibiza, Dubái, París, Miami, Budapest, Santiago de Chile y Bodrum.</p>
+            <p>Un profesional que entiende los dos lados de la mesa: con experiencia directa como propietario, promotor y operador, y enfocado en proteger la inversión, gestionar el riesgo y entregar resultados excepcionales.</p>
+          </div>
+
+        </div>
+        <div class="stats">
+            <div><b>25+</b><span>Años de experiencia</span></div>
+            <div><b>30+</b><span>Proyectos entregados</span></div>
+            <div><b>50 M€</b><span>Valor proyecto mayor</span></div>
+            <div><b>4</b><span>Sectores cubiertos</span></div>
+          </div>
+        </div>
+    </div>
+  </section>
+
+
   <!-- proyectos -------------------------------------------------------- -->
   <section class="section section--cream" id="work" aria-labelledby="work-title">
     <div class="shell">
@@ -559,35 +574,35 @@
 
       <div class="work">
         <figure>
-          <img src="../assets/img/projects/eva-beach-club-estepona.jpg" alt="EVA Beach Club, Estepona" width="1000" height="649" loading="lazy">
+          <img src="../assets/img/projects/eva-beach-club-estepona-1000.webp" srcset="../assets/img/projects/eva-beach-club-estepona-480.webp 480w, ../assets/img/projects/eva-beach-club-estepona-800.webp 800w, ../assets/img/projects/eva-beach-club-estepona-1000.webp 1000w" sizes="(min-width: 1080px) 22vw, 46vw" alt="EVA Beach Club, Estepona" width="1000" height="649" loading="lazy" decoding="async">
           <figcaption>EVA Beach Club<span class="work__place">Estepona · hoy NUBE</span></figcaption>
         </figure>
         <figure>
-          <img src="../assets/img/projects/renaissance-santiago-vitacura.jpg" alt="Renaissance Santiago, Vitacura" width="1000" height="649" loading="lazy">
+          <img src="../assets/img/projects/renaissance-santiago-vitacura-1000.webp" srcset="../assets/img/projects/renaissance-santiago-vitacura-480.webp 480w, ../assets/img/projects/renaissance-santiago-vitacura-800.webp 800w, ../assets/img/projects/renaissance-santiago-vitacura-1000.webp 1000w" sizes="(min-width: 1080px) 22vw, 46vw" alt="Renaissance Santiago, Vitacura" width="1000" height="649" loading="lazy" decoding="async">
           <figcaption>Renaissance Santiago<span class="work__place">Vitacura</span></figcaption>
         </figure>
         <figure>
-          <img src="../assets/img/projects/lena-smoked-room-dubai.jpg" alt="Leña &amp; Smoked Room, Dubái" width="1000" height="649" loading="lazy">
+          <img src="../assets/img/projects/lena-smoked-room-dubai-1000.webp" srcset="../assets/img/projects/lena-smoked-room-dubai-480.webp 480w, ../assets/img/projects/lena-smoked-room-dubai-800.webp 800w, ../assets/img/projects/lena-smoked-room-dubai-1000.webp 1000w" sizes="(min-width: 1080px) 22vw, 46vw" alt="Leña &amp; Smoked Room, Dubái" width="1000" height="649" loading="lazy" decoding="async">
           <figcaption>Leña &amp; Smoked Room<span class="work__place">Dubái</span></figcaption>
         </figure>
         <figure>
-          <img src="../assets/img/projects/patio-kennedy-vitacura.jpg" alt="Oficinas Patio Kennedy, Vitacura" width="1000" height="649" loading="lazy">
+          <img src="../assets/img/projects/patio-kennedy-vitacura-1000.webp" srcset="../assets/img/projects/patio-kennedy-vitacura-480.webp 480w, ../assets/img/projects/patio-kennedy-vitacura-800.webp 800w, ../assets/img/projects/patio-kennedy-vitacura-1000.webp 1000w" sizes="(min-width: 1080px) 22vw, 46vw" alt="Oficinas Patio Kennedy, Vitacura" width="1000" height="649" loading="lazy" decoding="async">
           <figcaption>Oficinas Patio Kennedy<span class="work__place">Vitacura</span></figcaption>
         </figure>
         <figure>
-          <img src="../assets/img/projects/la-reserva-villamagna-las-condes.jpg" alt="La Reserva de Villamagna, Las Condes" width="1000" height="649" loading="lazy">
+          <img src="../assets/img/projects/la-reserva-villamagna-las-condes-1000.webp" srcset="../assets/img/projects/la-reserva-villamagna-las-condes-480.webp 480w, ../assets/img/projects/la-reserva-villamagna-las-condes-800.webp 800w, ../assets/img/projects/la-reserva-villamagna-las-condes-1000.webp 1000w" sizes="(min-width: 1080px) 22vw, 46vw" alt="La Reserva de Villamagna, Las Condes" width="1000" height="649" loading="lazy" decoding="async">
           <figcaption>La Reserva de Villamagna<span class="work__place">Las Condes</span></figcaption>
         </figure>
         <figure>
-          <img src="../assets/img/projects/bibo-budapest.jpg" alt="Restaurante Bibo, Budapest" width="1000" height="649" loading="lazy">
+          <img src="../assets/img/projects/bibo-budapest-1000.webp" srcset="../assets/img/projects/bibo-budapest-480.webp 480w, ../assets/img/projects/bibo-budapest-800.webp 800w, ../assets/img/projects/bibo-budapest-1000.webp 1000w" sizes="(min-width: 1080px) 22vw, 46vw" alt="Restaurante Bibo, Budapest" width="1000" height="649" loading="lazy" decoding="async">
           <figcaption>Restaurante Bibo<span class="work__place">Budapest</span></figcaption>
         </figure>
         <figure>
-          <img src="../assets/img/projects/shinsei-nikkei-lima.jpg" alt="Restaurante Shinsei Nikkei, Lima" width="1000" height="649" loading="lazy">
+          <img src="../assets/img/projects/shinsei-nikkei-lima-1000.webp" srcset="../assets/img/projects/shinsei-nikkei-lima-480.webp 480w, ../assets/img/projects/shinsei-nikkei-lima-800.webp 800w, ../assets/img/projects/shinsei-nikkei-lima-1000.webp 1000w" sizes="(min-width: 1080px) 22vw, 46vw" alt="Restaurante Shinsei Nikkei, Lima" width="1000" height="649" loading="lazy" decoding="async">
           <figcaption>Restaurante Shinsei Nikkei<span class="work__place">Lima</span></figcaption>
         </figure>
         <figure>
-          <img src="../assets/img/projects/lobito-de-mar-ibiza.jpg" alt="Restaurante Lobito de Mar, Ibiza" width="658" height="384" loading="lazy">
+          <img src="../assets/img/projects/lobito-de-mar-ibiza-658.webp" srcset="../assets/img/projects/lobito-de-mar-ibiza-480.webp 480w, ../assets/img/projects/lobito-de-mar-ibiza-658.webp 658w" sizes="(min-width: 1080px) 22vw, 46vw" alt="Restaurante Lobito de Mar, Ibiza" width="658" height="384" loading="lazy" decoding="async">
           <figcaption>Lobito de Mar<span class="work__place">Ibiza</span></figcaption>
         </figure>
       </div>
@@ -595,6 +610,7 @@
       <p class="work-foot">Selección de trabajos del director, previos a Ownexis</p>
     </div>
   </section>
+
 
   <!-- contacto --------------------------------------------------------- -->
   <section class="section section--ink" id="contact" aria-labelledby="contact-title">
@@ -624,7 +640,7 @@
 
 <footer class="footer">
   <div class="shell footer__inner">
-    <img src="../assets/img/logo-horizontal-light.png" alt="Ownexis" width="900" height="172" loading="lazy">
+    <img src="../assets/img/logo-horizontal-light-620.webp" alt="Ownexis" width="620" height="118" loading="lazy">
     <p>© <span data-year>2026</span> Ownexis Associates, S.L. — Representación de la propiedad · Hotelería · Restauración · Comercial · Residencial</p>
     <p class="footer__links">
       <a href="../assets/docs/Ownexis-Dossier-ES.pdf" download>Dossier (PDF)</a>
@@ -634,6 +650,6 @@
   </div>
 </footer>
 
-<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/main.js?v=2" defer></script>
 </body>
 </html>
