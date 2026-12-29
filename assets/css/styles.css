@@ -522,6 +522,11 @@ ol.grid { list-style: none; margin: 0; padding: 0; }
 .case__name { font-size: 1.5rem; }
 .case__name sup { font-size: 0.5em; vertical-align: super; line-height: 0; color: var(--accent); margin-left: 0.15em; }
 .case__place { margin-top: 0.35rem; color: var(--muted); line-height: 1.45; }
+.case__charge {
+  text-wrap: balance;
+  margin-top: 0.9rem; padding: 0.15rem 0 0.15rem 0.85rem; border-left: 2px solid var(--gold);
+  font-family: var(--serif); font-weight: 700; font-size: 1.0625rem; line-height: 1.35; color: var(--accent);
+}
 .case__facts { margin: 1.1rem 0 0; display: grid; gap: 0.9rem; }
 .case__facts dt, .case__label { font-size: 0.875rem; font-weight: 700; color: var(--accent); }
 .case__facts dd { margin: 0.2rem 0 0; color: var(--text-soft); line-height: 1.5; max-width: 68ch; }
