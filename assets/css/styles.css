@@ -564,6 +564,7 @@ p.founder__name { font-family: var(--serif); font-weight: 700; color: var(--text
   .roles .roles__us td::before { color: var(--gold-soft); }
   .work--3 { grid-template-columns: repeat(2, 1fr); }
 }
+@media (max-width: 1180px) { .page .hero__iso { display: none; } }
 /* end sector pages */
 
 /* ----------------------------------------------------------------- cases */
