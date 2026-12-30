@@ -553,6 +553,7 @@ main.page { display: block; }
 .faq > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 .vs__head { margin-top: clamp(2.5rem, 4.5vw, 4rem); margin-bottom: 1.5rem; max-width: 46rem; }
 .vs__title { font-size: clamp(1.5rem, 2.2vw, 1.875rem); line-height: 1.2; margin-bottom: 0.6rem; }
+.roles__intro { color: var(--text-soft); margin-bottom: 1.25rem; }
 .vs__head p { color: var(--text-soft); }
 .vs { width: 100%; border-collapse: collapse; text-align: left; table-layout: fixed; }
 .vs th, .vs td { padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.5; color: var(--text-soft); }
@@ -582,6 +583,16 @@ main.page { display: block; }
 .fold summary h3, .fold summary h4 { font-family: var(--serif); font-size: 1.0625rem; font-weight: 700; line-height: 1.35; color: var(--text); }
 .fold summary:hover h3, .fold summary:hover h4 { color: var(--accent); }
 .fold > p { padding-bottom: 1.1rem; color: var(--text-soft); line-height: 1.55; max-width: 62ch; }
+.fold > .ticks { padding-bottom: 1.1rem; }
+.fold--mini { margin-top: 1rem; }
+.fold--mini summary { font-weight: 700; color: var(--accent); min-height: 2.75rem; padding-block: 0.4rem; }
+.card > .fold--mini { margin-top: auto; }
+.section--ink .fold { border-top-color: var(--night-line); }
+.section--ink .fold summary, .section--ink .fold summary::after { color: var(--gold-soft); }
+.section--ink .fold + .source { margin-top: 0.5rem; }
+.decision__do { color: var(--text-soft); margin-bottom: 1.25rem; }
+.vs__more { margin-top: 1.5rem; }
+.vs__more .vs thead th { border-top: 0; }
 .folds.grid { gap: 0 clamp(1.75rem, 4vw, 3.5rem); align-items: start; }
 .folds__title { font-size: 1.375rem; margin: 0 0 1rem; }
 .folds + .folds__title { margin-top: clamp(2rem, 3.5vw, 3rem); }
