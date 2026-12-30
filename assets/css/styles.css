@@ -855,7 +855,6 @@ p.founder__name { font-family: var(--serif); font-weight: 700; color: var(--text
 }
 .hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: var(--photo-pos, 50% 50%); }
 .hero__media::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 24rem 17rem at 100% 0, rgba(16,16,21,.72), transparent 100%); }
-.hero__credit { position: absolute; z-index: 1; margin: 0; right: var(--gutter); bottom: 6.6rem; font-size: 0.875rem; color: var(--cream); text-shadow: 0 1px 6px #101015, 0 0 2px #101015; }
 .hero--foto .hero__inner { max-width: 45rem; }
 .hero--foto .hero__lead { max-width: 34rem; }
 .hero--foto .hero__iso { z-index: 1; right: var(--gutter); top: clamp(1.75rem, 3vw, 2.75rem); width: clamp(4rem, 5.4vw, 6rem); opacity: 0.8; filter: drop-shadow(0 1px 10px rgba(0,0,0,.45)); }
@@ -873,7 +872,6 @@ p.founder__name { font-family: var(--serif); font-weight: 700; color: var(--text
     -webkit-mask-composite: source-over; mask-composite: add;
   }
   .hero--noche { --photo-w: 100%; }
-  .hero__credit { display: none; }
   .hero__media { overflow: hidden; }
   .hero--foto .hero__iso { display: block; width: 3rem; top: 1rem; }
   .hero--foto .hero__inner { margin-top: 0.5rem; }
