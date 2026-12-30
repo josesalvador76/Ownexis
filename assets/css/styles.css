@@ -843,3 +843,68 @@ p.founder__name { font-family: var(--serif); font-weight: 700; color: var(--text
   .hero__focus, .review__col h3, .case__lead, .section--ink .ticks li { color: #000 !important; }
   .hero__title, .contact__title, .section--ink .capability h3 { color: #000 !important; }
 }
+
+/* ------------------------------------------- portada con fotografía -- */
+.hero--foto { padding-block: clamp(2.5rem, 4.4vw, 4rem) clamp(1.35rem, 2vw, 1.75rem); isolation: isolate; }
+.hero--foto .shell { position: static; }
+.hero__media {
+  position: absolute; z-index: 0; inset: 0 0 0 auto; width: var(--photo-w, 64%); margin: 0;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, rgba(0,0,0,.04) 8%, rgba(0,0,0,.2) 20%, rgba(0,0,0,.62) 36%, #000 54%), linear-gradient(to top, transparent 4.25rem, rgba(0,0,0,.16) 6.5rem, rgba(0,0,0,.42) 9rem, #000 15rem);
+  mask-image: linear-gradient(to right, transparent 0, rgba(0,0,0,.04) 8%, rgba(0,0,0,.2) 20%, rgba(0,0,0,.62) 36%, #000 54%), linear-gradient(to top, transparent 4.25rem, rgba(0,0,0,.16) 6.5rem, rgba(0,0,0,.42) 9rem, #000 15rem);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+.hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: var(--photo-pos, 50% 50%); }
+.hero__media::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 24rem 17rem at 100% 0, rgba(16,16,21,.72), transparent 100%); }
+.hero__credit { position: absolute; z-index: 1; margin: 0; right: var(--gutter); bottom: 6.6rem; font-size: 0.875rem; color: var(--cream); text-shadow: 0 1px 6px #101015, 0 0 2px #101015; }
+.hero--foto .hero__inner { max-width: 45rem; }
+.hero--foto .hero__lead { max-width: 34rem; }
+.hero--foto .hero__iso { z-index: 1; right: var(--gutter); top: clamp(1.75rem, 3vw, 2.75rem); width: clamp(4rem, 5.4vw, 6rem); opacity: 0.8; filter: drop-shadow(0 1px 10px rgba(0,0,0,.45)); }
+.hero--foto .hero__sectors { margin-top: clamp(2.25rem, 3.6vw, 3.25rem); border-top-color: rgba(239, 236, 229, 0.24); }
+@media (max-width: 1399px) and (min-width: 861px) {
+  .hero--foto .hero__title { font-size: clamp(2.125rem, 3.75vw, 3.25rem); }
+  .hero--foto .hero__inner { max-width: 52vw; }
+  .hero--foto .hero__lead { max-width: min(34rem, 42vw); }
+}
+@media (max-width: 860px) {
+  .hero--foto { padding-top: 0; }
+  .hero__media {
+    position: relative; width: 100%; height: clamp(10.5rem, 25svh, 21rem);
+    -webkit-mask-image: linear-gradient(to top, transparent 0, #000 45%); mask-image: linear-gradient(to top, transparent 0, #000 45%);
+    -webkit-mask-composite: source-over; mask-composite: add;
+  }
+  .hero--noche { --photo-w: 100%; }
+  .hero__credit { display: none; }
+  .hero__media { overflow: hidden; }
+  .hero--foto .hero__iso { display: block; width: 3rem; top: 1rem; }
+  .hero--foto .hero__inner { margin-top: 0.5rem; }
+}
+@media (max-width: 620px) {
+  .hero__media { height: clamp(8.5rem, 21svh, 13rem); }
+  .hero--foto .hero__lead { margin-top: 0.9rem; }
+  .hero--foto .hero__actions { margin-top: 1.35rem; gap: 0.7rem; }
+  .hero--foto .hero__dossier { margin-top: 0.7rem; }
+  .hero--foto .hero__sectors { margin-top: 1.35rem; }
+}
+@media (min-width: 3200px) {
+  .hero--foto, #mission { grid-column: 1 / -1; }
+  main > .hero--foto > .shell { width: 100%; padding-right: var(--gutter); }
+  main > #mission > .shell { padding-left: var(--gutter); }
+  .hero--foto .hero__title { font-size: 4.5rem; } .hero--foto .hero__inner { max-width: 54rem; } .hero--foto .hero__lead { font-size: 1.3125rem; max-width: 40rem; }
+  .mission { grid-template-columns: 1.15fr 0.85fr; } .mission figure img { aspect-ratio: 21 / 9; object-fit: cover; }
+}
+@media print { .hero__media { display: none; } }
+
+/* tres encuadres del Renaissance */
+.hero--noche { --photo-w: min(62%, 100rem); --photo-pos: 85% 40%; }
+@media (min-width: 1900px) { .hero--noche { --photo-w: 68%; --photo-pos: 100% 8%; } }
+@media (max-width: 860px) {
+  .hero--noche { --photo-pos: 50% 0; --photo-h: calc(100vw * 885 / 1915); }
+  .hero--noche .hero__media {
+    position: absolute; inset: 0 0 auto; height: var(--photo-h);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 52%, rgba(0,0,0,.5) 64%, rgba(0,0,0,.1) 76%, rgba(0,0,0,.05) 88%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0, #000 52%, rgba(0,0,0,.5) 64%, rgba(0,0,0,.1) 76%, rgba(0,0,0,.05) 88%, transparent 100%);
+  }
+  .hero--noche .hero__inner { margin-top: 0; padding-top: calc(var(--photo-h) * .76); }
+}
+@media (max-width: 620px) { .hero--noche { --photo-h: calc(100vw * 885 / 1435); } }
+@media (max-width: 340px) { .hero--noche .hero__inner { padding-top: calc(var(--photo-h) * .7); } }
