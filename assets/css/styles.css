@@ -453,7 +453,7 @@ ol.grid { list-style: none; margin: 0; padding: 0; }
 .founder__portrait { grid-row: 1 / span 2; margin: 0; border: 1px solid var(--line); padding: 0.5rem; background: var(--surface); }
 .founder__name { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); }
 .founder__role {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--accent);
@@ -496,7 +496,7 @@ ol.grid { list-style: none; margin: 0; padding: 0; }
   color: var(--text);
 }
 .work .work__place { display: block; font-family: var(--sans); font-size: 0.9375rem; color: var(--muted); }
-.work-foot { margin: 1.25rem 0 0; text-align: right; font-size: 0.75rem; font-style: italic; color: var(--muted); }
+.work-foot { margin: 1.25rem 0 0; font-size: 0.9375rem; font-style: italic; color: var(--muted); }
 
 /* -------------------------------------------------------- second opinion */
 
@@ -548,7 +548,7 @@ main.page { display: block; }
 .res-main__img img + img { aspect-ratio: auto; min-height: 0; }
 .res-main__body { display: grid; grid-template-columns: 1fr 1.4fr; gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem); padding: clamp(1.25rem, 2.4vw, 2rem); }
 .case__img--clev { object-position: 50% 30%; }
-.res__card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 1rem; }
+.res__card img { width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 1rem; }
 .res__role { margin-top: 0.35rem; font-weight: 700; color: var(--accent); font-size: 0.9375rem; }
 .faq > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 .vs__head { margin-top: clamp(2.5rem, 4.5vw, 4rem); margin-bottom: 1.5rem; max-width: 46rem; }
@@ -938,3 +938,18 @@ p.founder__name { font-family: var(--serif); font-weight: 700; color: var(--text
 @media print { .consent { display: none; } }
 .hero__lead a { padding-block: 0.3em; color: inherit; text-decoration: underline; text-decoration-color: var(--gold-soft); text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
 .hero__lead a:hover { color: var(--gold-soft); }
+/* revisión 2026-12-31 */
+.work--5 { grid-template-columns: repeat(5, 1fr); }
+.quote p, .mission blockquote p { text-wrap: pretty; }
+@media (max-width: 1080px) { .work--5 { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 700px) {
+  .work--5 { grid-template-columns: repeat(2, 1fr); }
+  .work--5 figure:first-child { grid-column: 1 / -1; }
+  .work--5 figure:first-child img { aspect-ratio: 16 / 9; }
+  .res__card { display: grid; grid-template-columns: 7.5rem 1fr; column-gap: 1.1rem; align-content: start; }
+  .res__card img { grid-row: 1 / span 6; margin: 0; aspect-ratio: 4 / 5; }
+  .res__card .card__title { margin-bottom: 0.2rem; }
+  .footer__inner > img { flex: 0 0 auto; }
+  .footer__inner > p:first-of-type { flex: 1 1 100%; }
+  .footer__links { gap: 0.35rem 1.25rem; }
+}
