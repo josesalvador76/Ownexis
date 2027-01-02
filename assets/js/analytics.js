@@ -61,7 +61,7 @@
     });
   };
 
-  /* The three actions that matter. No address or number is sent, only which one was pressed. */
+  /* The actions that matter. No address or number is sent, only which one was pressed. */
   document.addEventListener('click', function (event) {
     var a = event.target.closest ? event.target.closest('a[href]') : null;
     if (!a || read() !== 'granted') { return; }
@@ -70,6 +70,7 @@
       name = 'contact_email';
       if (/subject=(Segunda|Second)/i.test(href)) { topic = 'second_opinion'; }
     } else if (href.indexOf('tel:') === 0) { name = 'contact_phone'; }
+    else if (href.indexOf('https://wa.me/') === 0) { name = 'contact_whatsapp'; }
     else if (/Dossier.*\.pdf/i.test(href)) { name = 'dossier_download'; }
     if (name) { gtag('event', name, { topic: topic, site_language: es ? 'es' : 'en' }); }
   });
